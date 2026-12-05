@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pricing & Instant Quote | EJI Property Care</title>
+<meta name="description" content="Build your exact cleaning price online. Apartments and townhomes from $100, move-outs from $175, Airbnb turnovers from $80 in metro Atlanta.">
+<link rel="canonical" href="https://ejipropertycare.com/pricing.html">
+<meta property="og:title" content="Pricing & Instant Quote | EJI Property Care">
+<meta property="og:description" content="Build your exact cleaning price online. Apartments and townhomes from $100, move-outs from $175, Airbnb turnovers from $80 in metro Atlanta.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ejipropertycare.com/pricing.html">
+<meta name="theme-color" content="#0a403b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 100 90"><path d="M8 44 L50 8 L92 44 L78 44 L78 84 L22 84 L22 44 Z" fill="none" stroke="currentColor" stroke-width="7"/><path d="M52 25 Q53.6 32.4 61 34 Q53.6 35.6 52 43 Q50.4 35.6 43 34 Q50.4 32.4 52 25 Z" fill="currentColor"/><path d="M61 20 Q61.7 23.3 65 24 Q61.7 24.7 61 28 Q60.3 24.7 57 24 Q60.3 23.3 61 20 Z" fill="currentColor"/></symbol></svg>
+<div class="top">Now booking in metro Atlanta · Sunday–Friday · <a href="tel:+14709717481">Call or text 470-971-7481</a></div>
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="index.html" aria-label="EJI Property Care home"><svg><use href="#mark"/></svg><span><b>EJI</b><small>PROPERTY CARE</small></span></a>
+    <nav class="links" id="nav-links"><a href="index.html">Home</a><a href="services.html">Services</a><a href="pricing.html" aria-current="page">Pricing</a><a href="airbnb-hosts.html">Airbnb hosts</a><a href="about.html">About</a><a href="faq.html">FAQ</a><a href="service-areas.html">Service areas</a></nav>
+    <a class="btn b-sun" href="book.html">Book now</a>
+    <button class="menu" id="menu-btn" aria-label="Menu" aria-expanded="false" aria-controls="nav-links"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+<main>
+<section class="band ph"><div class="wrap"><div><div class="crumb"><a href="index.html">Home</a> / Pricing</div><h1>Build your price</h1><p>Choose your service, home size and extras. The total updates as you go, using the same prices on our printed price sheet.</p></div><svg class="badge" viewBox="0 0 100 90"><use href="#mark"/></svg></div></section>
+<section class="band pale"><div class="wrap"><div class="calc">
+<div class="panel">
+ <div class="fields">
+  <div class="f full"><span class="lbl" id="l-svc">Service</span><div class="seg" id="c-svc" role="group" aria-labelledby="l-svc"></div></div>
+  <div class="f"><label for="c-size">Home size</label><select id="c-size"></select><span class="hint">Apartments and townhomes. Houses priced on request.</span></div>
+  <div class="f" id="w-freq"><label for="c-freq">How often</label><select id="c-freq"><option value="weekly">Weekly (10% off)</option><option value="biweekly" selected>Every two weeks</option><option value="monthly">Monthly (+15%)</option><option value="once">Just once (deep clean)</option></select></div>
+  <div class="f" id="w-bath"><span class="lbl">Extra bathrooms</span><div class="stepper"><button type="button" id="b-dn" aria-label="One fewer bathroom">−</button><output id="c-bath">0</output><button type="button" id="b-up" aria-label="One more bathroom">+</button></div><span class="hint" id="h-bath"></span></div>
+  <div class="f" id="w-moved"><label class="chk"><input type="checkbox" id="c-moved"><span>A pro move-out clean was just done here <b>15% off</b></span></label></div>
+ </div>
+ <h3 class="sub">Add-ons</h3>
+ <div class="fields">
+  <label class="chk" id="w-base"><input type="checkbox" id="c-base"><span>Basement or third floor <b>+$25</b></span></label>
+  <label class="chk" id="w-linen"><input type="checkbox" id="c-linen"><span>Linen laundry <b>+$20</b></span></label>
+  <label class="chk"><input type="checkbox" id="c-heavy"><span>Heavy clean: grease, mold, pet mess, smoke or spoiled fridge <b>1.5×</b></span></label>
+  <div class="f"><label for="c-trash">Trash removal</label><select id="c-trash"><option value="0">None</option><option value="25">A few bags (+$25)</option><option value="50">1 full load ($50)</option><option value="100">2 full loads ($100)</option></select></div>
+  <div class="f"><label for="c-carpet">Carpet shampoo</label><select id="c-carpet"></select></div>
+  <div class="f"><label for="c-stain">Stain removal</label><select id="c-stain"></select></div>
+ </div>
+</div>
+<aside class="total" aria-live="polite">
+ <div id="t-label">Estimated price</div><div class="big" id="t-big">$0</div><div class="per" id="t-per"></div>
+ <ul class="lines" id="t-lines"></ul><div class="next" id="t-next" hidden></div>
+ <a class="btn b-sun" href="book.html">Book this clean</a>
+ <p class="note">Final price is confirmed before we start. We may ask for a few photos first. Extreme conditions are $50/hr with a 4-hour minimum.</p>
+</aside>
+</div></div></section>
+<section class="band"><div class="wrap"><h2>Full price sheet</h2><p class="lead">Regular clean prices are for every-two-weeks service and include the bathrooms shown. Prices effective December 2026.</p>
+<div class="sheet" id="sheet-tables"></div>
+<div class="panel" style="margin-top:18px"><h3>Policies</h3><ul class="pol">
+<li>Available Sunday through Friday.</li><li>Recurring clients: card on file, charged after each clean.</li><li>Move-outs and move-ins are paid upfront.</li><li>Cancellations need 24 hours' notice, or a $40 late-cancellation fee applies. The same $40 applies if we can't get in at the scheduled time.</li><li>Invoices are due within 7 days. Late payments add a $25 fee.</li><li>Pricing assumes normal wear. Photos may be requested before quoting.</li><li>Items left behind are discarded only with written approval.</li><li>Furniture and mattress removal is referred to a junk removal service.</li>
+</ul></div><div class="guar"><svg><use href="#mark"/></svg><p><b>Satisfaction guarantee.</b> Not happy with something? Tell us within 24 hours and we'll come back and fix it free.</p></div></div></section>
+</main>
+<footer>
+  <div class="wrap">
+    <div>
+      <a class="logo" href="index.html"><svg><use href="#mark"/></svg><span><b>EJI</b><small>PROPERTY CARE</small></span></a>
+      <p>Non-toxic home, move-out and Airbnb cleaning across metro Atlanta. Insured and veteran-owned.</p>
+    </div>
+    <div><h4>Services</h4><ul><li><a href="services.html#regular">Regular cleaning</a></li><li><a href="services.html#deep">Deep cleaning</a></li><li><a href="services.html#move">Move-out / move-in</a></li><li><a href="airbnb-hosts.html">Airbnb turnovers</a></li></ul></div>
+    <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="pricing.html">Pricing</a></li><li><a href="faq.html">FAQ</a></li><li><a href="service-areas.html">Service areas</a></li></ul></div>
+    <div><h4>Contact</h4><ul><li><a href="tel:+14709717481">470-971-7481</a></li><li><a href="mailto:ej@ejipropertycare.com">ej@ejipropertycare.com</a></li><li>Sunday–Friday</li><li>Closed Saturday</li></ul></div>
+    <div class="legal"><span>© <span class="yr"></span> EJI Property Care · Atlanta, GA</span><span><a href="book.html">Book a cleaning</a></span></div>
+  </div>
+</footer>
+<nav class="callbar" aria-label="Quick contact"><a href="tel:+14709717481">Call</a><a href="sms:+14709717481">Text</a><a class="b" href="pricing.html">Get price</a></nav>
+<script src="assets/site.js"></script>
+</body>
+</html>

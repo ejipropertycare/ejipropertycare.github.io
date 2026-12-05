@@ -1,0 +1,130 @@
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const usd=n=>'$'+Math.round(n).toLocaleString('en-US');
+const PHONE='+14709717481',EMAIL='ej@ejipropertycare.com';
+
+/* mobile menu */
+const mb=$('menu-btn');
+if(mb)mb.addEventListener('click',()=>{const l=$('nav-links');const o=l.classList.toggle('open');mb.setAttribute('aria-expanded',o)});
+
+/* footer year */
+document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear());
+
+/* price data, straight from the EJI price sheet (Dec 2026) */
+const SIZES=['Studio / 1 bed · 1 bath','2 bed · 2 bath','3 bed · 2 bath','4 bed · 3 bath'];
+const BNB=['1 bed','2 bed','3 bed / 2 bath','4 bed / 3 bath'];
+const REG=[100,130,160,210],MOVE=[175,240,300,425],AIR=[80,110,150,200];
+
+/* full price sheet tables */
+const T=(h,rows,cols)=>`<div class="panel"><h3>${h}</h3><table><thead><tr>${cols.map((c,i)=>`<th${i?' class="n"':''}>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+if($('sheet-tables'))$('sheet-tables').innerHTML=
+ T('Apartments &amp; townhomes',SIZES.map((s,i)=>[s,usd(REG[i]),usd(MOVE[i])]),['Size','Regular','Move-out / in'])+
+ T('Recurring options',[['Weekly service','10% off'],['Every two weeks','Standard'],['Monthly service','+15%'],['First clean for new clients (required deep clean)','1.5× regular'],['Move-in after a pro move-out clean','15% off']],['Option','Price'])+
+ T('Airbnb turnovers',BNB.map((s,i)=>[s,usd(AIR[i])]),['Size','Per turnover'])+
+ T('Extra fees &amp; add-ons',[['Extra bathroom (regular)','+$20'],['Extra bathroom (move-out / in)','+$40'],['Basement or third floor','+$25'],['Linen laundry (per turnover)','+$20'],['Carpet shampoo','$35 / room'],['Stain removal','from $25 / area']],['Add-on','Price'])+
+ T('Trash &amp; heavy jobs',[['Trash removal, a few bags','+$25'],['Trash removal, full load','$50 / load'],['Heavy clean','1.5× standard'],['Extreme conditions','$50 / hr, 4-hr min']],['Item','Price'])+
+ T('Fees',[['Late cancellation (under 24 hrs)','$40'],["Can't get in at scheduled time",'$40'],['Late payment (over 7 days)','$25']],['Fee','Amount']);
+
+/* calculator */
+const QKEY='eji-quote';
+const saveQ=q=>{try{sessionStorage.setItem(QKEY,JSON.stringify(q))}catch(e){}};
+const loadQ=()=>{try{return JSON.parse(sessionStorage.getItem(QKEY)||'null')}catch(e){return null}};
+if($('c-svc')){
+  const SV=[['reg','Regular clean'],['move','Move-out / move-in'],['air','Airbnb turnover']];
+  const st={svc:'reg'};let bath=0;
+  const qp=new URLSearchParams(location.search).get('s')||location.hash.slice(1);
+  if(qp==='move'||qp==='air')st.svc=qp;
+  $('c-svc').innerHTML=SV.map(([k,n])=>`<button type="button" data-k="${k}">${n}</button>`).join('');
+  $('c-carpet').innerHTML=[0,1,2,3,4,5].map(n=>`<option value="${n}">${n?n+' room'+(n>1?'s':'')+' (+'+usd(n*35)+')':'None'}</option>`).join('');
+  $('c-stain').innerHTML=[0,1,2,3,4].map(n=>`<option value="${n}">${n?n+' area'+(n>1?'s':'')+' (from '+usd(n*25)+')':'None'}</option>`).join('');
+  if(qp==='deep')$('c-freq').value='once';
+  const fillSize=()=>{const keep=$('c-size').value||'1';$('c-size').innerHTML=(st.svc==='air'?BNB:SIZES).map((s,i)=>`<option value="${i}">${s}</option>`).join('');$('c-size').value=keep};
+  const calc=()=>{
+    const s=st.svc,i=+$('c-size').value,heavy=$('c-heavy').checked,freq=$('c-freq').value;
+    document.querySelectorAll('#c-svc button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===s));
+    $('w-freq').hidden=s!=='reg';$('w-moved').hidden=s!=='move';$('w-linen').hidden=s!=='air';$('w-bath').hidden=s==='air';$('w-base').hidden=s==='air';
+    $('h-bath').textContent=`+${usd(s==='move'?40:20)} each beyond those included`;
+    const L=[];let base,label='Estimated price',next='';
+    if(s==='reg'){
+      const r=REG[i]+bath*20,mult={weekly:.9,biweekly:1,monthly:1.15,once:1}[freq];
+      L.push([SIZES[i]+' regular clean',REG[i]]);if(bath)L.push([bath+' extra bathroom'+(bath>1?'s':''),bath*20]);
+      L.push(['First clean is a deep clean (1.5×)',r*.5]);base=r*1.5;
+      if(freq!=='once'){label='First visit';next=`Then <b>${usd(r*mult*(heavy?1.5:1))}</b> per visit ${({weekly:'every week (10% off)',biweekly:'every two weeks',monthly:'every month (+15%)'})[freq]}.`}
+      else label='One-time deep clean';
+    }else if(s==='move'){
+      L.push([SIZES[i]+' move-out / move-in',MOVE[i]]);base=MOVE[i]+bath*40;if(bath)L.push([bath+' extra bathroom'+(bath>1?'s':''),bath*40]);
+      if($('c-moved').checked){L.push(['After a pro move-out clean (15% off)',-base*.15]);base*=.85}
+    }else{
+      L.push([BNB[i]+' turnover',AIR[i]]);base=AIR[i];if($('c-linen').checked){L.push(['Linen laundry',20]);base+=20}
+      label='Per turnover';
+    }
+    if(heavy){L.push(['Heavy clean (1.5×)',base*.5]);base*=1.5}
+    let tot=base;const add=(c,n,v)=>{if(c){L.push([n,v]);tot+=v}};
+    add(s!=='air'&&$('c-base').checked,'Basement or third floor',25);
+    const tr=+$('c-trash').value;add(tr,tr===25?'Trash removal, a few bags':`Trash removal, ${tr/50} full load${tr>50?'s':''}`,tr);
+    const cp=+$('c-carpet').value;add(cp,`Carpet shampoo, ${cp} room${cp>1?'s':''}`,cp*35);
+    const sn=+$('c-stain').value;add(sn,`Stain removal, ${sn} area${sn>1?'s':''} (from)`,sn*25);
+    $('t-label').textContent=label;$('t-big').textContent=usd(tot);
+    $('t-per').textContent=s==='move'?'Paid upfront':s==='air'?'Card on file, charged after each turnover':freq==='once'?'One-time service':'Card on file, charged after each clean';
+    $('t-lines').innerHTML=L.map(([n,v])=>`<li><span>${esc(n)}</span><b>${v<0?'−'+usd(-v):usd(v)}</b></li>`).join('');
+    $('t-next').hidden=!next;$('t-next').innerHTML=next;
+    const svcName=s==='reg'?(freq==='once'?'One-time deep clean':'Regular clean, '+$('c-freq').selectedOptions[0].text.toLowerCase()):SV.find(x=>x[0]===s)[1];
+    saveQ({svc:svcName,size:s==='air'?BNB[i]:SIZES[i],bath:s!=='air'?bath:0,extras:L.slice(1).map(x=>x[0]),total:usd(tot),label:label.toLowerCase(),next:next.replace(/<\/?b>/g,'')});
+  };
+  $('c-svc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;st.svc=b.dataset.k;fillSize();calc()});
+  $('b-up').addEventListener('click',()=>{bath=Math.min(4,bath+1);$('c-bath').textContent=bath;calc()});
+  $('b-dn').addEventListener('click',()=>{bath=Math.max(0,bath-1);$('c-bath').textContent=bath;calc()});
+  document.querySelectorAll('.calc select,.calc input').forEach(el=>el.addEventListener('change',calc));
+  fillSize();$('c-size').value='1';calc();
+}
+
+/* before / after (illustrations until real job photos are added) */
+const room=(kind,clean)=>{
+  const wall=clean?'#f4fbfa':'#d9d2c0',floor=clean?'#cfe4e0':'#a99f88',cab=clean?'#0f5f58':'#36504d',ctr=clean?'#ffffff':'#c9c0a8';
+  let s=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="400" height="300" fill="${wall}"/><rect y="230" width="400" height="70" fill="${floor}"/>`;
+  if(kind==='kitchen'){
+    s+=`<rect x="250" y="40" width="110" height="80" rx="4" fill="${clean?'#bfe6f2':'#9fa9a4'}"/><path d="M305 40v80M250 80h110" stroke="#fff" stroke-width="4"/><rect x="30" y="40" width="180" height="60" fill="${cab}"/><path d="M90 40v60M150 40v60" stroke="#0004" stroke-width="2"/><rect x="20" y="150" width="360" height="14" fill="${ctr}"/><rect x="20" y="164" width="360" height="66" fill="${cab}"/><path d="M110 164v66M200 164v66M290 164v66" stroke="#0004" stroke-width="2"/><rect x="150" y="140" width="70" height="12" rx="3" fill="#8a9a98"/><path d="M185 140v-18h14" stroke="#8a9a98" stroke-width="5" fill="none"/>`;
+    s+=clean?`<rect x="40" y="128" width="26" height="22" rx="4" fill="#2fb3a4"/><circle cx="330" cy="140" r="10" fill="#3aa56c"/><rect x="322" y="140" width="16" height="10" fill="#c78b4f"/>`
+      :`<g fill="#7a6a4a" opacity=".8"><ellipse cx="80" cy="152" rx="26" ry="5"/><ellipse cx="300" cy="153" rx="20" ry="4"/><ellipse cx="120" cy="260" rx="40" ry="8"/><ellipse cx="280" cy="250" rx="30" ry="6"/></g><g fill="#f3efe6" stroke="#6b6250"><rect x="160" y="124" width="22" height="16"/><rect x="40" y="126" width="18" height="24"/><circle cx="250" cy="136" r="12"/><rect x="330" y="120" width="16" height="30"/></g><path d="M60 100c10 20-6 30 4 46M340 160c8 20-4 30 6 60" stroke="#5c5440" stroke-width="3" fill="none" opacity=".5"/>`;
+  }else{
+    s+=`<rect x="40" y="40" width="120" height="110" rx="6" fill="${clean?'#d8f0f5':'#9da3a0'}"/><rect x="48" y="48" width="104" height="94" rx="4" fill="${clean?'#ecfaff':'#b7b3a5'}"/><rect x="200" y="120" width="180" height="110" rx="8" fill="${clean?'#ffffff':'#d6cfbd'}"/><rect x="200" y="112" width="180" height="16" rx="6" fill="${clean?'#e3efed':'#bdb4a0'}"/><rect x="30" y="170" width="140" height="60" fill="${cab}"/><rect x="30" y="160" width="140" height="12" fill="${ctr}"/><ellipse cx="100" cy="166" rx="28" ry="5" fill="${clean?'#e6f1ef':'#a79e86'}"/><rect x="300" y="40" width="10" height="72" fill="#8a9a98"/><circle cx="305" cy="40" r="10" fill="#8a9a98"/>`;
+    s+=clean?`<rect x="34" y="150" width="14" height="10" rx="2" fill="#2fb3a4"/><path d="M60 60l30-10M60 80l40-14" stroke="#fff" stroke-width="5" opacity=".8"/>`
+      :`<g fill="#6f8a5a" opacity=".65"><circle cx="220" cy="130" r="5"/><circle cx="232" cy="126" r="4"/><circle cx="370" cy="132" r="6"/><circle cx="210" cy="220" r="4"/></g><g stroke="#7a6a4a" stroke-width="2" opacity=".6"><path d="M60 70l10 14M110 60l8 18M90 110l14 6"/></g><ellipse cx="290" cy="262" rx="50" ry="8" fill="#7a6a4a" opacity=".6"/><g fill="#f3efe6" stroke="#6b6250"><rect x="120" y="150" width="14" height="12"/><path d="M240 230h30l-6 10h-20z"/></g>`;
+  }
+  if(clean)s+=`<g fill="#ffc928"><path d="M330 70l3 8 8 3-8 3-3 8-3-8-8-3 8-3z"/><path d="M120 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M220 140l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/></g>`;
+  return s+'</svg>';
+};
+/* To use real photos: add files to /images and set before/after paths, e.g. ['kitchen','Kitchen','images/kitchen-before.jpg','images/kitchen-after.jpg'] */
+const BA=[['kitchen','Kitchen: counters, stovetop, floors'],['bath','Bathroom: tub, sink, mirror, floor']];
+if($('ba')){
+  $('ba').innerHTML=BA.map(([k,c,b,a],i)=>{
+    const before=b?`<img src="${b}" alt="${esc(c)} before cleaning" loading="lazy">`:room(k,false);
+    const after=a?`<img src="${a}" alt="${esc(c)} after cleaning" loading="lazy">`:room(k,true);
+    return `<figure style="margin:0"><div class="ba">${before}<div class="after">${after}</div><div class="bar"></div><div class="knob">⇆</div><span class="tg tl">Before</span><span class="tg tr">After</span><input type="range" min="0" max="100" value="50" id="ba-${i}" aria-label="Compare before and after: ${esc(c)}"></div><figcaption class="cap">${c}</figcaption></figure>`}).join('');
+  document.querySelectorAll('.ba input').forEach(r=>r.addEventListener('input',()=>r.parentElement.style.setProperty('--x',r.value+'%')));
+}
+
+/* booking */
+if($('qf')){
+  const q=loadQ();
+  const qText=q?`${q.svc}\n${q.size}${q.bath?`, +${q.bath} bath`:''}\n${q.extras.length?q.extras.join(', '):'No add-ons'}\nEstimate: ${q.total} ${q.label}${q.next?' '+q.next:''}`:'';
+  $('q-sum').innerHTML=q?`<b>Your quote:</b> ${esc(q.svc)}, ${esc(q.size)} · <b>${esc(q.total)}</b> ${esc(q.label)}. <a href="pricing.html">Change</a>`:`No quote yet. <a href="pricing.html">Build your price</a> first, or just tell us what you need below.`;
+  const d=new Date();d.setDate(d.getDate()+1);const p=n=>String(n).padStart(2,'0');
+  $('q-date').min=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`;
+  const v=id=>$(id).value.trim();
+  $('qf').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(!v('q-name')||!v('q-phone')){$('q-err').textContent='Please add your name and phone number so we can reach you.';return}
+    if(v('q-date')&&new Date(v('q-date')+'T12:00').getDay()===6){$('q-err').textContent="We're closed on Saturdays. Please pick Sunday through Friday.";return}
+    $('q-err').textContent='';
+    const msg=`EJI Property Care booking request\nName: ${v('q-name')}\nPhone: ${v('q-phone')}\nAddress/ZIP: ${v('q-addr')||'-'}\nService: ${v('q-type')}\nDate: ${v('q-date')||'Flexible'} (${v('q-time')})${qText?'\n\n'+qText:''}\n\nNotes: ${v('q-notes')||'-'}`;
+    const sms=`sms:${PHONE}?&body=`+encodeURIComponent(msg);
+    const mail=`mailto:${EMAIL}?subject=`+encodeURIComponent('Booking request from '+v('q-name'))+'&body='+encodeURIComponent(msg);
+    const o=$('q-out');o.hidden=false;
+    o.innerHTML=`<b>Last step: send this to us by text or email.</b><pre>${esc(msg)}</pre><div class="acts"><a class="btn b-sun" href="${esc(sms)}">Text it</a><a class="btn b-teal" href="${esc(mail)}">Email it</a><button class="btn b-line" type="button" id="q-copy">Copy</button></div>`;
+    $('q-copy').addEventListener('click',async ev=>{try{await navigator.clipboard.writeText(msg);ev.target.textContent='Copied'}catch(x){ev.target.textContent='Select the text above to copy'}});
+    o.scrollIntoView({block:'nearest',behavior:'smooth'});
+  });
+}
+}
