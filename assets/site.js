@@ -75,7 +75,7 @@ if($('c-svc')){
     const sn=+$('c-stain').value;add(sn,`Stain removal, ${sn} area${sn>1?'s':''} (from)`,sn*25);
     $('t-label').textContent=label;$('t-big').textContent=usd(tot);$('t-per').textContent=per;
     $('t-lines').innerHTML=L.map(([n,v])=>`<li><span>${esc(n)}</span><b>${v<0?'−'+usd(-v):usd(v)}</b></li>`).join('');
-    $('t-next').hidden=!next;$('t-next').innerHTML=next;
+    $('t-next').hidden=!next;$('t-next').innerHTML=next;if($('t-book')){$('t-book').textContent=com?'Book a free walkthrough':'Book now';$('t-how').textContent=com?' Offices and medical practices start with a free 30-minute walkthrough. We confirm your flat rate, then schedule your after-hours cleaning.':' Tap Book now, pick your unit size and an open time, and you\'ll get a confirmation by text and email.'}
     saveQ({svc:svcName,size,bath:s==='move'?bath:0,extras:L.slice(1).map(x=>x[0]),total:usd(tot),label:label.toLowerCase(),next:next.replace(/<\/?b>/g,'')});
   };
   $('c-home').addEventListener('change',()=>{fillSize();calc()});
