@@ -56,7 +56,7 @@ if($('c-svc')){
     if(com){
       const sq=Math.max(500,Math.min(50000,Math.round(+$('c-sqft').value||0))),vw=+$('c-visits').value,vp=visitPrice(s,sq),d=vDisc(vw),reg=vp*d;
       size=sq.toLocaleString('en-US')+' sq ft';
-      L.push([COM[s].name+', '+size,vp]);L.push(['First visit is a deep clean (1.5×)',vp*.5]);base=vp*1.5;label='First visit';
+      L.push([COM[s].name+', '+size,vp]);L.push(['First visit is a deep clean (1.5×)',vp*.5]);base=vp*1.5;label='Estimated first visit';
       next=`Then <b>${usd(reg)}</b> per visit${d<1?` (${Math.round((1-d)*100)}% off for ${vw} visits a week)`:''}, about <b>${usd(reg*vw*4.33)}</b> a month.`;
       per='Invoiced monthly after the first visit';svcName=COM[s].name+', '+vw+' visit'+(vw>1?'s':'')+' a week';
     }else if(s==='move'){
@@ -65,7 +65,7 @@ if($('c-svc')){
       per='Paid upfront';
     }else{
       size=BNB[i];L.push([BNB[i]+' turnover',AIR[i]]);base=AIR[i];if($('c-linen').checked){L.push(['Linen laundry',20]);base+=20}
-      label='Per turnover';per='Card on file, charged after each turnover';
+      label='Estimated per turnover';per='Card on file, charged after each turnover';
     }
     if(heavy){L.push(['Heavy clean (1.5×)',base*.5]);base*=1.5}
     let tot=base;const add=(c,n,v)=>{if(c){L.push([n,v]);tot+=v}};
