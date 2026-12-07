@@ -16,15 +16,15 @@ const SIZES=['Studio / 1 bed · 1 bath','2 bed · 2 bath','3 bed · 2 bath','4 b
 const HSIZES=['1 bed · 1 bath','2 bed · 2 bath','3 bed · 2 bath','4 bed · 3 bath'];
 const BNB=['1 bed','2 bed','3 bed / 2 bath','4 bed / 3 bath'];
 const MOVE=[120,160,200,280],HMOVE=[130,175,220,295],AIR=[80,110,150,200];
-const COM={com:{rate:.09,min:90,name:'Office / commercial'},med:{rate:.13,min:130,name:'Medical / dental office'}};
-const visitPrice=(k,sq)=>Math.max(COM[k].min,sq*COM[k].rate);
+const COM={com:{rate:.09,min:90,small:65,name:'Office / commercial'},med:{rate:.13,min:130,small:95,name:'Medical / dental office'}};
+const visitPrice=(k,sq)=>sq<=500?COM[k].small:Math.max(COM[k].min,sq*COM[k].rate);
 const vDisc=v=>v>=4?.9:v>=2?.95:1;
 
 /* full price sheet tables */
 const T=(h,rows,cols)=>`<div class="panel"><h3>${h}</h3><table><thead><tr>${cols.map((c,i)=>`<th${i?' class="n"':''}>${c}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="n"':''}>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
 if($('sheet-tables'))$('sheet-tables').innerHTML=
- T('Commercial cleaning (per visit)',[['Up to 1,000 sq ft','$90','$130'],['2,000 sq ft','$180','$260'],['3,000 sq ft','$270','$390'],['5,000 sq ft','$450','$650'],['Larger spaces','$0.09 / sq ft','$0.13 / sq ft']],['Space size','Office','Medical / dental'])+
- T('Commercial options',[['1 visit per week','Standard'],['2–3 visits per week','5% off each visit'],['4–6 visits per week','10% off each visit'],['First visit (required deep clean)','1.5× visit price'],['One-time or occasional clean','1.5× visit price']],['Option','Price'])+
+ T('Commercial cleaning (per visit)',[['Up to 500 sq ft (small suite)','$65','$95'],['501–1,000 sq ft','$90','$130'],['2,000 sq ft','$180','$260'],['3,000 sq ft','$270','$390'],['5,000 sq ft','$450','$650'],['Larger spaces','$0.09 / sq ft','$0.13 / sq ft']],['Space size','Office','Medical / dental'])+
+ T('Commercial options',[['1 visit per week','Standard'],['2–3 visits per week','5% off each visit'],['4–6 visits per week','10% off each visit'],['First deep clean (new clients)','Regular visit price'],['One-time or occasional clean','1.5× visit price']],['Option','Price'])+
  T('Move-out / move-in',SIZES.map((s,i)=>[s,usd(MOVE[i]),usd(HMOVE[i])]).concat([['5+ bedrooms','Call','Call']]),['Size','Apt / townhome','House'])+
  T('New construction &amp; post-construction (flat rate)',[['Up to 1,000 sq ft','$120','$300','$100'],['1,000–2,000 sq ft','$240','$600','$200'],['2,000–3,000 sq ft','$360','$900','$300'],['Over 3,000 sq ft','Bid','Bid','Bid']],['Size','Rough clean','Final clean','Touch-up'])+
  T('Airbnb turnovers',BNB.map((s,i)=>[s,usd(AIR[i])]),['Size','Per turnover'])+
@@ -55,9 +55,9 @@ if($('c-svc')){
     $('h-bath').textContent='+$40 each beyond those included';
     const L=[];let base,label='Estimated price',next='',per='',size='',svcName=SV.find(x=>x[0]===s)[1];
     if(com){
-      const sq=Math.max(500,Math.min(50000,Math.round(+$('c-sqft').value||0))),vw=+$('c-visits').value,vp=visitPrice(s,sq),d=vDisc(vw),reg=vp*d;
+      const sq=Math.max(200,Math.min(50000,Math.round(+$('c-sqft').value||0))),vw=+$('c-visits').value,vp=visitPrice(s,sq),d=vDisc(vw),reg=vp*d;
       size=sq.toLocaleString('en-US')+' sq ft';
-      L.push([COM[s].name+', '+size,vp]);L.push(['First visit is a deep clean (1.5×)',vp*.5]);base=vp*1.5;label='Estimated first visit';
+      L.push([COM[s].name+', '+size,vp]);L.push(['First deep clean at the regular price (new clients)',0]);base=vp;label='Estimated first visit';
       next=`Then <b>${usd(reg)}</b> per visit${d<1?` (${Math.round((1-d)*100)}% off for ${vw} visits a week)`:''}, about <b>${usd(reg*vw*4.33)}</b> a month.`;
       per='Invoiced monthly after the first visit';svcName=COM[s].name+', '+vw+' visit'+(vw>1?'s':'')+' a week';
     }else if(s==='move'){
