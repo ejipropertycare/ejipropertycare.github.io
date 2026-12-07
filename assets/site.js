@@ -26,9 +26,9 @@ if($('sheet-tables'))$('sheet-tables').innerHTML=
  T('Commercial cleaning (per visit)',[['Up to 500 sq ft (small suite)','$65','$95'],['501–1,000 sq ft','$90','$130'],['2,000 sq ft','$180','$260'],['3,000 sq ft','$270','$390'],['5,000 sq ft','$450','$650'],['Larger spaces','$0.09 / sq ft','$0.13 / sq ft']],['Space size','Office','Medical / dental'])+
  T('Commercial options',[['1 visit per week','Standard'],['2–3 visits per week','5% off each visit'],['4–6 visits per week','10% off each visit'],['First deep clean (new clients)','Regular visit price'],['One-time or occasional clean','1.5× visit price']],['Option','Price'])+
  T('Move-out / move-in',SIZES.map((s,i)=>[s,usd(MOVE[i]),usd(HMOVE[i])]).concat([['5+ bedrooms','Call','Call']]),['Size','Apt / townhome','House'])+
- T('New construction &amp; post-construction (flat rate)',[['Up to 1,000 sq ft','$120','$300','$100'],['1,000–2,000 sq ft','$240','$600','$200'],['2,000–3,000 sq ft','$360','$900','$300'],['Over 3,000 sq ft','Bid','Bid','Bid']],['Size','Rough clean','Final clean','Touch-up'])+
+ T('New construction &amp; post-construction (flat rate)',[['Up to 1,000 sq ft','$120','$300','$100'],['1,000–2,000 sq ft','$240','$600','$200'],['2,000–3,000 sq ft','$360','$900','$300'],['Over 3,000 sq ft','Bid','Bid','Bid'],['Builders: 5+ homes or all 3 phases','10% off','10% off','10% off']],['Size','Rough clean','Final clean','Touch-up'])+
  T('Airbnb turnovers',BNB.map((s,i)=>[s,usd(AIR[i])]),['Size','Per turnover'])+
- T('Extra fees &amp; add-ons',[['Extra bathroom (move-out / in)','+$40'],['Basement or third floor','+$25'],['Linen laundry (per turnover)','+$20'],['Carpet shampoo','$35 / room'],['Stain removal','from $25 / area']],['Add-on','Price'])+
+ T('Extra fees &amp; add-ons',[['Extra bathroom (move-out / in)','+$40'],['Basement or third floor','+$25'],['Linen laundry (per turnover)','+$20'],['Carpet shampoo','$35 / room'],['Stain removal','from $25 / area'],['Interior windows (glass, sills, tracks)','$5 / window']],['Add-on','Price'])+
  T('Trash &amp; heavy jobs',[['Trash removal, a few bags','+$25'],['Trash removal, full load','$50 / load'],['Heavy clean','1.5× standard'],['Extreme conditions','2× standard']],['Item','Price'])+
  T('Fees',[['Late cancellation (under 24 hrs)','$40'],["Can't get in at scheduled time",'$40'],['Late payment (over 7 days)','$25']],['Fee','Amount']);
 
