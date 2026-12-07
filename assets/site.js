@@ -15,7 +15,7 @@ document.querySelectorAll('.yr').forEach(e=>e.textContent=new Date().getFullYear
 const SIZES=['Studio / 1 bed · 1 bath','2 bed · 2 bath','3 bed · 2 bath','4 bed · 3 bath'];
 const HSIZES=['1 bed · 1 bath','2 bed · 2 bath','3 bed · 2 bath','4 bed · 3 bath'];
 const BNB=['1 bed','2 bed','3 bed / 2 bath','4 bed / 3 bath'];
-const MOVE=[175,240,300,425],HMOVE=[175,250,325,425],AIR=[80,110,150,200];
+const MOVE=[120,160,200,280],HMOVE=[130,175,220,295],AIR=[80,110,150,200];
 const COM={com:{rate:.09,min:90,name:'Office / commercial'},med:{rate:.13,min:130,name:'Medical / dental office'}};
 const visitPrice=(k,sq)=>Math.max(COM[k].min,sq*COM[k].rate);
 const vDisc=v=>v>=4?.9:v>=2?.95:1;
@@ -26,7 +26,7 @@ if($('sheet-tables'))$('sheet-tables').innerHTML=
  T('Commercial cleaning (per visit)',[['Up to 1,000 sq ft','$90','$130'],['2,000 sq ft','$180','$260'],['3,000 sq ft','$270','$390'],['5,000 sq ft','$450','$650'],['Larger spaces','$0.09 / sq ft','$0.13 / sq ft']],['Space size','Office','Medical / dental'])+
  T('Commercial options',[['1 visit per week','Standard'],['2–3 visits per week','5% off each visit'],['4–6 visits per week','10% off each visit'],['First visit (required deep clean)','1.5× visit price'],['One-time or occasional clean','1.5× visit price']],['Option','Price'])+
  T('Move-out / move-in',SIZES.map((s,i)=>[s,usd(MOVE[i]),usd(HMOVE[i])]).concat([['5+ bedrooms','Call','Call']]),['Size','Apt / townhome','House'])+
- T('Post-construction (flat rate)',[['Up to 1,000 sq ft','$300'],['1,000–2,000 sq ft','$600'],['2,000–3,000 sq ft','$900'],['Over 3,000 sq ft','Quoted after walkthrough']],['Size','Price'])+
+ T('New construction &amp; post-construction (flat rate)',[['Up to 1,000 sq ft','$120','$300','$100'],['1,000–2,000 sq ft','$240','$600','$200'],['2,000–3,000 sq ft','$360','$900','$300'],['Over 3,000 sq ft','Bid','Bid','Bid']],['Size','Rough clean','Final clean','Touch-up'])+
  T('Airbnb turnovers',BNB.map((s,i)=>[s,usd(AIR[i])]),['Size','Per turnover'])+
  T('Extra fees &amp; add-ons',[['Extra bathroom (move-out / in)','+$40'],['Basement or third floor','+$25'],['Linen laundry (per turnover)','+$20'],['Carpet shampoo','$35 / room'],['Stain removal','from $25 / area']],['Add-on','Price'])+
  T('Trash &amp; heavy jobs',[['Trash removal, a few bags','+$25'],['Trash removal, full load','$50 / load'],['Heavy clean','1.5× standard'],['Extreme conditions','2× standard']],['Item','Price'])+
