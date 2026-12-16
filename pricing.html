@@ -39,6 +39,8 @@
   <div class="f" id="w-visits"><label for="c-visits">Visits per week</label><select id="c-visits"><option value="1">1 visit</option><option value="2" selected>2 visits (5% off)</option><option value="3">3 visits (5% off)</option><option value="4">4 visits (10% off)</option><option value="5">5 visits (10% off)</option><option value="6">6 visits (10% off)</option></select></div>
   <div class="f" id="w-home"><label for="c-home">Type of home</label><select id="c-home"><option value="apt">Apartment or townhome</option><option value="house">House</option></select></div>
   <div class="f" id="w-freq"><label for="c-freq">How often</label><select id="c-freq"><option value="b" selected>Every 2 weeks (10% off)</option><option value="w">Weekly (15% off)</option><option value="m">Monthly</option><option value="o">One-time deep clean</option></select></div>
+  <div class="f" id="w-wins"><label for="c-wins">Number of windows</label><input id="c-wins" type="number" inputmode="numeric" min="1" max="100" step="1" value="15"><span class="hint">Count each window once. Sliding glass doors count as one.</span></div>
+  <div class="f" id="w-wside"><label for="c-wside">Sides</label><select id="c-wside"><option value="both" selected>Inside and out ($10 each)</option><option value="out">Outside only ($6 each)</option><option value="in">Inside only ($5 each)</option></select></div>
   <div class="f" id="w-size"><label for="c-size">Size</label><select id="c-size"></select><span class="hint">5+ bedrooms? Call or text for a quote.</span></div>
   <div class="f" id="w-bath"><span class="lbl">Extra bathrooms</span><div class="stepper"><button type="button" id="b-dn" aria-label="One fewer bathroom">−</button><output id="c-bath">0</output><button type="button" id="b-up" aria-label="One more bathroom">+</button></div><span class="hint" id="h-bath"></span></div>
   <div class="f" id="w-moved"><label class="chk"><input type="checkbox" id="c-moved"><span>A pro move-out clean was just done here <b>15% off</b></span></label></div>
@@ -49,8 +51,8 @@
   <label class="chk" id="w-linen"><input type="checkbox" id="c-linen"><span>Linen laundry <b>+$20</b></span></label>
   <label class="chk" id="w-heavy"><input type="checkbox" id="c-heavy"><span>Heavy clean: grease, mold, pet mess, smoke or spoiled fridge <b>1.5×</b></span></label>
   <div class="f" id="w-trash"><label for="c-trash">Trash removal</label><select id="c-trash"><option value="0">None</option><option value="25">A few bags (+$25)</option><option value="50">1 full load ($50)</option><option value="100">2 full loads ($100)</option></select></div>
-  <div class="f"><label for="c-carpet">Carpet shampoo</label><select id="c-carpet"></select></div>
-  <div class="f"><label for="c-stain">Stain removal</label><select id="c-stain"></select></div>
+  <div class="f" id="w-carpet"><label for="c-carpet">Carpet shampoo</label><select id="c-carpet"></select></div>
+  <div class="f" id="w-stain"><label for="c-stain">Stain removal</label><select id="c-stain"></select></div>
  </div>
 </div>
 <aside class="total" aria-live="polite">
