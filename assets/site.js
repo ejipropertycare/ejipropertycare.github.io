@@ -32,7 +32,7 @@ if($('sheet-tables'))$('sheet-tables').innerHTML=
  T('Move-out / move-in',SIZES.map((s,i)=>[s,usd(MOVE[i]),usd(HMOVE[i])]).concat([['5+ bedrooms','Call','Call']]),['Size','Apt / townhome','House'])+
  T('New construction &amp; post-construction (flat rate)',[['Up to 1,000 sq ft','$120','$300','$100'],['1,000–2,000 sq ft','$240','$600','$200'],['2,000–3,000 sq ft','$360','$900','$300'],['Over 3,000 sq ft','Bid','Bid','Bid'],['Builders: 5+ homes or all 3 phases','10% off','10% off','10% off']],['Size','Rough clean','Final clean','Touch-up'])+
  T('Airbnb turnovers',BNB.map((s,i)=>[s,usd(AIR[i])]),['Size','Per turnover'])+
- T('Extra fees &amp; add-ons',[['Extra bathroom (move-out / in)','+$40'],['Basement or third floor','+$25'],['Linen laundry (per turnover)','+$20'],['Carpet shampoo','$35 / room'],['Stain removal','from $25 / area'],['Interior windows (glass, sills, tracks)','$5 / window'],['Window cleaning, inside and out','$10 / window ($99 minimum)'],['Storefront glass','from $40 / visit']],['Add-on','Price'])+
+ T('Extra fees &amp; add-ons',[['Extra bathroom (move-out / in)','+$40'],['Basement or third floor','+$25'],['Linen laundry (per turnover)','+$20'],['Carpet shampoo','$35 / room'],['Stain removal','from $25 / area'],['Interior windows (glass, sills, tracks)','$5 / window'],['Window cleaning, inside and out','$99 for up to 10 windows, then $10 each'],['Storefront glass','from $40 / visit']],['Add-on','Price'])+
  T('Trash &amp; heavy jobs',[['Trash removal, a few bags','+$25'],['Trash removal, full load','$50 / load'],['Heavy clean','1.5× standard'],['Extreme conditions','2× standard']],['Item','Price'])+
  T('Fees',[['Late cancellation (under 24 hrs)','$40'],["Can't get in at scheduled time",'$40'],['Late payment (over 7 days)','$25']],['Fee','Amount']);
 
@@ -66,7 +66,7 @@ if($('c-svc')){
       per='Invoiced monthly after the first visit';svcName=COM[s].name+', '+vw+' visit'+(vw>1?'s':'')+' a week';
     }else if(wn){
       const n=Math.max(1,Math.min(100,Math.round(+$('c-wins').value||0))),[r,wd]=WIN[$('c-wside').value],raw=n*r;size=n+' window'+(n>1?'s':'');
-      svcName='Window cleaning, '+wd;L.push([size+', '+wd+' ('+usd(r)+' each)',raw]);base=raw;if(raw<99){L.push(['$99 minimum',99-raw]);base=99}
+      svcName='Window cleaning, '+wd;L.push([size+', '+wd+' ('+usd(r)+' each)',raw]);base=raw;if(raw<99){L.push(['$99 starting price covers up to 10 windows',99-raw]);base=99}
       L.push(['Screens cleaned free on your first window cleaning',0]);per='Paid after the clean';
       next='Single-story and ground-floor windows. Two-story homes and storefront routes: call or text for a quote.';
     }else if(hm){
